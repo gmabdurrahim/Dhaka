@@ -1,88 +1,93 @@
 <h1 align="center" style="position: relative;">
   <br>
-    <img src="./assets/shoppy-x-ray.svg" alt="logo" width="200">
+    <img src="./assets/shoppy-x-ray.svg" alt="Dhaka Shopify Theme logo" width="200">
   <br>
-  Shopify Skeleton Theme
+  Dhaka — Shopify Theme
 </h1>
 
-A minimal, carefully structured Shopify theme designed to help you quickly get started. Designed with modularity, maintainability, and Shopify's best practices in mind.
+A minimal, modular Shopify Online Store 2.0 theme (**Dhaka**), built on top of the [Shopify Skeleton Theme](https://github.com/Shopify/skeleton-theme) with maintainability, performance, and Shopify's theme development best practices in mind.
 
 <p align="center">
   <a href="./LICENSE.md"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License"></a>
-  <a href="./actions/workflows/ci.yml"><img alt="CI" src="https://github.com/Shopify/skeleton-theme/actions/workflows/ci.yml/badge.svg"></a>
+  <img src="https://img.shields.io/badge/Shopify-Online%20Store%202.0-96bf48.svg" alt="Shopify Online Store 2.0">
+  <img src="https://img.shields.io/badge/Liquid-Theme-blue.svg" alt="Liquid Theme">
 </p>
 
-## Getting started
+## Overview
+
+Dhaka is structured around Shopify's modern theme architecture using JSON templates, modular sections, reusable theme blocks, and Liquid snippets, with component-scoped CSS and JavaScript via `{% stylesheet %}` and `{% javascript %}`.
+
+### Key Features
+
+- **Online Store 2.0 Ready** — JSON templates across core storefront pages (`index`, `product`, `collection`, `list-collections`, `cart`, `page`, `blog`, `article`, `search`, `password`, `404`).
+- **Modular Sections & Blocks** — Includes header/footer section groups, customizable sections (`custom-section`, `hello-world`, `product`, `collection`, `cart`, etc.), and reusable theme blocks (`group`, `text`).
+- **Component-Scoped Assets** — Separates essential global styles into `assets/critical.css` while keeping section/block styling modular.
+- **Theme Check Configured** — Pre-configured with `.theme-check.yml` (`theme-check:recommended`) to enforce Shopify Liquid and schema best practices.
+- **Localization Ready** — Supports theme and schema translations via `locales/en.default.json` and `locales/en.default.schema.json`.
+
+## Getting Started
 
 ### Prerequisites
 
-Before starting, ensure you have the latest Shopify CLI installed:
+Ensure you have the latest [Shopify CLI](https://shopify.dev/docs/api/shopify-cli) installed to preview, pull, push, and lint the theme:
 
-- [Shopify CLI](https://shopify.dev/docs/api/shopify-cli) – helps you download, upload, preview themes, and streamline your workflows
+```bash
+npm install -g @shopify/cli @shopify/theme
+```
 
 If you use VS Code:
 
-- [Shopify Liquid VS Code Extension](https://shopify.dev/docs/storefronts/themes/tools/shopify-liquid-vscode) – provides syntax highlighting, linting, inline documentation, and auto-completion specifically designed for Liquid templates
+- [Shopify Liquid VS Code Extension](https://shopify.dev/docs/storefronts/themes/tools/shopify-liquid-vscode) — syntax highlighting, linting, inline documentation, and auto-completion for Liquid templates.
 
 ### Clone
 
-Clone this repository using Git or Shopify CLI:
-
 ```bash
-git clone git@github.com:Shopify/skeleton-theme.git
-# or
-shopify theme init
+git clone https://github.com/gmabdurrahim/Dhaka.git
+cd Dhaka
 ```
 
-### Preview
+### Local Development & Preview
 
-Preview this theme using Shopify CLI:
+Start a local development server and preview the theme on a Shopify development store:
 
 ```bash
-shopify theme dev
+shopify theme dev --store your-store.myshopify.com
 ```
 
-## Theme architecture
+Run Theme Check to validate Liquid templates, schemas, and performance rules:
 
 ```bash
+shopify theme check
+```
+
+## Theme Architecture
+
+```text
 .
-├── assets          # Stores static assets (CSS, JS, images, fonts, etc.)
-├── blocks          # Reusable, nestable, customizable UI components
-├── config          # Global theme settings and customization options
-├── layout          # Top-level wrappers for pages (layout templates)
-├── locales         # Translation files for theme internationalization
-├── sections        # Modular full-width page components
-├── snippets        # Reusable Liquid code or HTML fragments
-└── templates       # Templates combining sections to define page structures
+├── assets          # Static assets (critical.css, SVG icons, images)
+├── blocks          # Reusable, nestable, customizable theme blocks
+├── config          # Global theme settings schema and saved settings data
+├── layout          # Top-level wrappers (theme.liquid, password.liquid)
+├── locales         # Translation files for storefront and theme editor
+├── sections        # Modular full-width page components and section groups
+├── snippets        # Reusable Liquid fragments rendered via {% render %}
+└── templates       # JSON templates and gift_card.liquid defining page layouts
 ```
 
-To learn more, refer to the [theme architecture documentation](https://shopify.dev/docs/storefronts/themes/architecture).
+To learn more, refer to the [Shopify theme architecture documentation](https://shopify.dev/docs/storefronts/themes/architecture).
 
 ### Templates
 
-[Templates](https://shopify.dev/docs/storefronts/themes/architecture/templates#template-types) control what's rendered on each type of page in a theme.
+[Templates](https://shopify.dev/docs/storefronts/themes/architecture/templates#template-types) control what is rendered on each page type using [JSON templates](https://shopify.dev/docs/storefronts/themes/architecture/templates/json-templates) so merchants can customize layouts directly from the Shopify theme editor.
 
-The Skeleton Theme scaffolds [JSON templates](https://shopify.dev/docs/storefronts/themes/architecture/templates/json-templates) to make it easy for merchants to customize their store.
+### Sections & Blocks
 
-None of the template types are required, and not all of them are included in the Skeleton Theme. Refer to the [template types reference](https://shopify.dev/docs/storefronts/themes/architecture/templates#template-types) for a full list.
+- **[Sections](https://shopify.dev/docs/storefronts/themes/architecture/sections)** are Liquid files with a `{% schema %}` tag exposing merchant-configurable settings and blocks.
+- **[Blocks](https://shopify.dev/docs/storefronts/themes/architecture/blocks)** break sections into smaller, nestable, reusable components with their own `{% schema %}` definitions.
 
-### Sections
+### Schemas & Styling Conventions
 
-[Sections](https://shopify.dev/docs/storefronts/themes/architecture/sections) are Liquid files that allow you to create reusable modules of content that can be customized by merchants. They can also include blocks which allow merchants to add, remove, and reorder content within a section.
-
-Sections are made customizable by including a `{% schema %}` in the body. For more information, refer to the [section schema documentation](https://shopify.dev/docs/storefronts/themes/architecture/sections/section-schema).
-
-### Blocks
-
-[Blocks](https://shopify.dev/docs/storefronts/themes/architecture/blocks) let developers create flexible layouts by breaking down sections into smaller, reusable pieces of Liquid. Each block has its own set of settings, and can be added, removed, and reordered within a section.
-
-Blocks are made customizable by including a `{% schema %}` in the body. For more information, refer to the [block schema documentation](https://shopify.dev/docs/storefronts/themes/architecture/blocks/theme-blocks/schema).
-
-## Schemas
-
-When developing components defined by schema settings, we recommend these guidelines to simplify your code:
-
-- **Single property settings**: For settings that correspond to a single CSS property, use CSS variables:
+- **Single property settings**: Bind settings that control a single CSS property to CSS custom properties:
 
   ```liquid
   <div class="collection" style="--gap: {{ block.settings.gap }}px">
@@ -94,67 +99,15 @@ When developing components defined by schema settings, we recommend these guidel
       gap: var(--gap);
     }
   {% endstylesheet %}
-
-  {% schema %}
-  {
-    "settings": [{
-      "type": "range",
-      "label": "gap",
-      "id": "gap",
-      "min": 0,
-      "max": 100,
-      "unit": "px",
-      "default": 0,
-    }]
-  }
-  {% endschema %}
   ```
 
-- **Multiple property settings**: For settings that control multiple CSS properties, use CSS classes:
-
-  ```liquid
-  <div class="collection {{ block.settings.layout }}">
-    ...
-  </div>
-
-  {% stylesheet %}
-    .collection--full-width {
-      /* multiple styles */
-    }
-    .collection--narrow {
-      /* multiple styles */
-    }
-  {% endstylesheet %}
-
-  {% schema %}
-  {
-    "settings": [{
-      "type": "select",
-      "id": "layout",
-      "label": "layout",
-      "values": [
-        { "value": "collection--full-width", "label": "t:options.full" },
-        { "value": "collection--narrow", "label": "t:options.narrow" }
-      ]
-    }]
-  }
-  {% endschema %}
-  ```
-
-## CSS & JavaScript
-
-For CSS and JavaScript, we recommend using the [`{% stylesheet %}`](https://shopify.dev/docs/api/liquid/tags#stylesheet) and [`{% javascript %}`](https://shopify.dev/docs/api/liquid/tags/javascript) tags. They can be included multiple times, but the code will only appear once.
-
-### `critical.css`
-
-The Skeleton Theme explicitly separates essential CSS necessary for every page into a dedicated `critical.css` file.
+- **Multiple property settings**: Use modifier CSS classes driven by `select` settings for multi-property layout variations.
+- **Critical CSS**: Keep only essential above-the-fold styles in `assets/critical.css`, and scope component styles inside `{% stylesheet %}` tags.
 
 ## Contributing
 
-We're excited for your contributions to the Skeleton Theme! This repository aims to remain as lean, lightweight, and fundamental as possible, and we kindly ask your contributions to align with this intention.
-
-Visit our [CONTRIBUTING.md](./CONTRIBUTING.md) for a detailed overview of our process, guidelines, and recommendations.
+Contributions are welcome! Please see [CONTRIBUTING.md](./CONTRIBUTING.md) and our [CODE_OF_CONDUCT.md](./CODE_OF_CONDUCT.md) before opening a pull request.
 
 ## License
 
-Skeleton Theme is open-sourced under the [MIT](./LICENSE.md) License.
+This project is open-sourced under the [MIT License](./LICENSE.md).
