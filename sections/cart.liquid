@@ -1,37 +1,182 @@
-{% comment %}
-  This section is used in the cart template to render /cart page with an
-  overview of the items in customer's cart.
+<div class="section cart-page">
+  <div class="page-width">
+    {% render 'breadcrumbs' %}
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/cart
-{% endcomment %}
+    <h1 class="cart-page__title">{{ 'cart.title' | t }}</h1>
 
-<h1>{{ 'cart.title' | t }}</h1>
+    {% if cart.item_count > 0 %}
+      <div class="cart-page__layout">
+        <div class="cart-page__items">
+          {% for item in cart.items %}
+            {% render 'cart-line-item', item: item, line: forloop.index %}
+          {% endfor %}
 
-<form action="{{ routes.cart_url }}" method="post">
-  <table>
-    {% for item in cart.items %}
-      <tr>
-        <td>
-          {% render 'image', image: item.image, url: item.url %}
-        </td>
-        <td>
-          <p>{{ item.product.title }}</p>
-          {{ 'cart.remove' | t | link_to: item.url_to_remove }}
-        </td>
-        <td>
-          <input type="text" name="updates[]" value="{{ item.quantity }}">
-          <input type="submit" value="{{ 'cart.update' | t }}">
-        </td>
-      </tr>
-    {% endfor %}
-  </table>
+          <a class="cart-page__continue" href="{{ routes.all_products_collection_url }}">
+            {% render 'icon', name: 'arrow-left' %}
+            {{ 'cart.continue_shopping' | t }}
+          </a>
+        </div>
 
-  <input type="submit" name="checkout" value="{{ 'cart.checkout' | t }}">
-</form>
+        <aside class="cart-summary">
+          <h2 class="cart-summary__title">{{ 'cart.summary' | t }}</h2>
+
+          <div class="cart-summary__row">
+            <span>{{ 'cart.subtotal' | t }}</span>
+            <span>{{ cart.total_price | money }}</span>
+          </div>
+
+          {% for discount in cart.cart_level_discount_applications %}
+            <div class="cart-summary__row cart-summary__row--discount">
+              <span>{{ discount.title }}</span>
+              <span>-{{ discount.total_allocated_amount | money }}</span>
+            </div>
+          {% endfor %}
+
+          <p class="cart-summary__note">{{ 'cart.taxes_and_shipping' | t }}</p>
+
+          <form action="{{ routes.cart_url }}" method="post">
+            <button class="button button--full" type="submit" name="checkout">
+              {{ 'cart.checkout' | t }}
+            </button>
+          </form>
+
+          <a class="cart-summary__continue" href="{{ routes.all_products_collection_url }}">
+            {{ 'cart.continue_shopping' | t }}
+          </a>
+
+          {% if shop.enabled_payment_types.size > 0 %}
+            <ul class="cart-summary__payment">
+              {% for type in shop.enabled_payment_types %}
+                <li>{{ type | payment_type_svg_tag }}</li>
+              {% endfor %}
+            </ul>
+          {% endif %}
+        </aside>
+      </div>
+    {% else %}
+      <div class="cart-empty">
+        {% render 'icon', name: 'cart', class: 'cart-empty__icon' %}
+        <h2>{{ 'cart.empty' | t }}</h2>
+        <p>{{ 'cart.empty_text' | t }}</p>
+        <a class="button" href="{{ routes.all_products_collection_url }}">{{ 'cart.continue_shopping' | t }}</a>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .cart-page__title {
+    margin-bottom: 3.2rem;
+  }
+
+  .cart-page__layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3.2rem;
+    align-items: start;
+  }
+
+  @media (min-width: 990px) {
+    .cart-page__layout {
+      grid-template-columns: minmax(0, 1fr) 36rem;
+      gap: 6.4rem;
+    }
+  }
+
+  .cart-page__items .cart-item:first-child {
+    border-top: 1px solid var(--color-border);
+  }
+
+  .cart-page__continue {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-top: 2rem;
+    font-size: 1.3rem;
+    text-decoration: none;
+  }
+
+  .cart-page__continue svg {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+
+  .cart-summary {
+    padding: 2.8rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-card);
+    background-color: rgba(var(--color-foreground-rgb), 0.03);
+  }
+
+  .cart-summary__title {
+    margin-bottom: 2rem;
+    font-size: 2.4rem;
+  }
+
+  .cart-summary__row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1.2rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+  }
+
+  .cart-summary__row--discount {
+    color: var(--color-accent);
+  }
+
+  .cart-summary__note {
+    margin-bottom: 2rem;
+    font-size: 1.2rem;
+    color: var(--color-muted);
+  }
+
+  .cart-summary__continue {
+    display: block;
+    margin-top: 1.2rem;
+    text-align: center;
+    font-size: 1.3rem;
+  }
+
+  .cart-summary__payment {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 2.4rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .cart-summary__payment svg {
+    width: 3.4rem;
+  }
+
+  .cart-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.2rem;
+    padding: 6rem 0;
+    text-align: center;
+  }
+
+  .cart-empty__icon {
+    width: 4.4rem;
+    height: 4.4rem;
+    color: var(--color-muted);
+  }
+
+  .cart-empty p {
+    margin-bottom: 1.2rem;
+    color: var(--color-muted);
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
   "name": "t:general.cart",
+  "tag": "section",
+  "class": "section-cart",
   "settings": []
 }
 {% endschema %}

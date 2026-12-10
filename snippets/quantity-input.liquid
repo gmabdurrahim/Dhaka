@@ -1,0 +1,97 @@
+{% doc %}
+  Renders a quantity selector with minus and plus buttons.
+
+  @param {string} name - The input name attribute
+  @param {number} value - The starting quantity
+  @param {string} [id] - An optional id for the input
+  @param {number} [min] - The minimum quantity
+
+  @example
+  {% render 'quantity-input', name: 'quantity', value: 1 %}
+{% enddoc %}
+
+{% liquid
+  assign input_id = id | default: 'Quantity'
+  assign min_value = min | default: 1
+%}
+
+<div class="quantity" data-quantity>
+  <button
+    class="quantity__button"
+    type="button"
+    name="minus"
+    aria-label="{{ 'products.quantity.decrease' | t }}"
+    data-qty-change="-1"
+  >
+    {% render 'icon', name: 'minus', class: 'quantity__icon' %}
+  </button>
+  <input
+    class="quantity__input"
+    type="number"
+    name="{{ name }}"
+    id="{{ input_id }}"
+    value="{{ value | default: 1 }}"
+    min="{{ min_value }}"
+    step="1"
+    inputmode="numeric"
+    aria-label="{{ 'products.quantity.label' | t }}"
+  >
+  <button
+    class="quantity__button"
+    type="button"
+    name="plus"
+    aria-label="{{ 'products.quantity.increase' | t }}"
+    data-qty-change="1"
+  >
+    {% render 'icon', name: 'plus', class: 'quantity__icon' %}
+  </button>
+</div>
+
+{% stylesheet %}
+  .quantity {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-button);
+    background-color: var(--color-background);
+  }
+
+  .quantity__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.2rem;
+    height: 4.4rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--color-foreground);
+  }
+
+  .quantity__button:hover {
+    color: var(--color-accent);
+  }
+
+  .quantity__icon {
+    width: 1.4rem;
+    height: 1.4rem;
+  }
+
+  .quantity__input {
+    width: 3.6rem;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    text-align: center;
+    font-size: 1.4rem;
+    font-weight: 600;
+    -moz-appearance: textfield;
+    appearance: textfield;
+  }
+
+  .quantity__input::-webkit-outer-spin-button,
+  .quantity__input::-webkit-inner-spin-button {
+    margin: 0;
+    -webkit-appearance: none;
+  }
+{% endstylesheet %}

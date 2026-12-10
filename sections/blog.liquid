@@ -1,35 +1,163 @@
-{% comment %}
-  This section is used in the blog template to render the blog page listing all
-  articles within a blog.
+<div class="section blog-page">
+  <div class="page-width">
+    {% render 'breadcrumbs' %}
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/blog
-{% endcomment %}
-
-<h1>{{ blog.title }}</h1>
-
-{% paginate blog.articles by 5 %}
-  {% for article in blog.articles %}
-    <div>
-      {% if article.image %}
-        {{ article.image | image_url: width: 1000 | image_tag }}
+    <div class="blog-page__header">
+      <h1 class="blog-page__title">{{ blog.title }}</h1>
+      {% if section.settings.show_description and blog.description != blank %}
+        <div class="blog-page__text rte">{{ blog.description }}</div>
       {% endif %}
-      <h2>
-        {{ article.title | link_to: article.url }}
-      </h2>
-      {% assign date = article.published_at | time_tag: format: 'date' %}
-      <p>{{ 'blog.article_metadata_html' | t: date: date, author: article.author }}</p>
-      <p>{{ article.excerpt }}</p>
     </div>
-  {% endfor %}
 
-  {%- if paginate.pages > 1 -%}
-    {{- paginate | default_pagination -}}
-  {%- endif -%}
-{% endpaginate %}
+    {% paginate blog.articles by 9 %}
+      {% if blog.articles.size > 0 %}
+        <div class="blog-grid">
+          {% for article in blog.articles %}
+            <article class="article-card">
+              <a class="article-card__image-link" href="{{ article.url }}">
+                <div class="article-card__image media">
+                  {% if article.image %}
+                    {{ article.image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '400, 600, 900', sizes: '(min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw', alt: article.image.alt }}
+                  {% else %}
+                    {{ 'blog-apparel-1' | placeholder_svg_tag: 'article-card__placeholder' }}
+                  {% endif %}
+                </div>
+              </a>
+
+              <div class="article-card__meta">
+                <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+                  {{ article.published_at | date: format: 'date' }}
+                </time>
+                {% if section.settings.show_author %}
+                  <span>{{ article.author }}</span>
+                {% endif %}
+              </div>
+
+              <h2 class="article-card__title">
+                <a href="{{ article.url }}">{{ article.title }}</a>
+              </h2>
+
+              {% if section.settings.show_excerpt %}
+                <p class="article-card__excerpt">{{ article.excerpt_or_content | strip_html | truncatewords: 20 }}</p>
+              {% endif %}
+
+              <a class="link-arrow" href="{{ article.url }}">{{ 'blog.read_more' | t }}</a>
+            </article>
+          {% endfor %}
+        </div>
+
+        {% if paginate.pages > 1 %}
+          <nav class="pagination" aria-label="{{ 'general.pagination' | t }}">
+            {{ paginate | default_pagination }}
+          </nav>
+        {% endif %}
+      {% else %}
+        <p class="text-muted">{{ 'blog.empty' | t }}</p>
+      {% endif %}
+    {% endpaginate %}
+  </div>
+</div>
+
+{% stylesheet %}
+  .blog-page__header {
+    max-width: 72rem;
+    margin-bottom: 4rem;
+  }
+
+  .blog-page__text {
+    color: var(--color-muted);
+  }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3.2rem;
+  }
+
+  @media (min-width: 750px) {
+    .blog-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (min-width: 990px) {
+    .blog-grid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4rem;
+    }
+  }
+
+  .article-card__image {
+    aspect-ratio: 3 / 2;
+    margin-bottom: 1.6rem;
+  }
+
+  .article-card__image img,
+  .article-card__placeholder {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  .article-card:hover .article-card__image img {
+    transform: scale(1.03);
+  }
+
+  .article-card__meta {
+    display: flex;
+    gap: 1.2rem;
+    margin-bottom: 0.6rem;
+    font-size: 1.2rem;
+    letter-spacing: 0.04em;
+    color: var(--color-muted);
+  }
+
+  .article-card__meta span::before {
+    content: '·';
+    margin-right: 1.2rem;
+  }
+
+  .article-card__title {
+    margin-bottom: 0.8rem;
+    font-size: 2.2rem;
+  }
+
+  .article-card__title a {
+    text-decoration: none;
+  }
+
+  .article-card__excerpt {
+    margin-bottom: 1.4rem;
+    font-size: 1.4rem;
+    color: var(--color-muted);
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
   "name": "t:general.blog",
-  "settings": []
+  "tag": "section",
+  "class": "section-blog",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_description",
+      "label": "t:labels.show_description",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_author",
+      "label": "t:labels.show_author",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_excerpt",
+      "label": "t:labels.show_excerpt",
+      "default": true
+    }
+  ]
 }
 {% endschema %}

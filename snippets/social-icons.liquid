@@ -1,0 +1,62 @@
+{% doc %}
+  Renders the store social media links from theme settings.
+
+  @param {string} [class] - Optional wrapper class
+
+  @example
+  {% render 'social-icons' %}
+{% enddoc %}
+
+{% liquid
+  assign networks = 'instagram,facebook,tiktok,x,pinterest,youtube,linkedin' | split: ','
+%}
+
+<ul class="social-icons {{ class }}">
+  {% for network in networks %}
+    {% assign setting_key = 'social_' | append: network | append: '_link' %}
+    {% assign network_url = settings[setting_key] %}
+    {% if network_url != blank %}
+      <li>
+        <a href="{{ network_url }}" target="_blank" rel="noopener noreferrer" aria-label="{{ network | capitalize }}">
+          {% render 'icon', name: network %}
+        </a>
+      </li>
+    {% endif %}
+  {% endfor %}
+</ul>
+
+{% stylesheet %}
+  .social-icons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .social-icons a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 3.8rem;
+    height: 3.8rem;
+    border: 1px solid currentcolor;
+    border-radius: 50%;
+    color: inherit;
+    opacity: 0.85;
+    transition: background-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+  }
+
+  .social-icons a:hover {
+    background-color: var(--color-accent);
+    border-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+    opacity: 1;
+  }
+
+  .social-icons svg {
+    width: 1.6rem;
+    height: 1.6rem;
+  }
+{% endstylesheet %}

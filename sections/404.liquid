@@ -1,23 +1,48 @@
-{% comment %}
-  This section is used in the 404 template to render page shown when customers
-  enter an invalid store URL.
+<div class="section page-404">
+  <div class="page-width page-width--narrow">
+    <p class="page-404__code">404</p>
+    <h1 class="page-404__title">{{ '404.title' | t }}</h1>
+    <p class="page-404__text">{{ '404.not_found' | t }}</p>
+    <div class="page-404__actions">
+      <a class="button" href="{{ routes.all_products_collection_url }}">{{ '404.back_to_shopping' | t }}</a>
+      <button class="button button--secondary" type="button" data-search-open>{{ 'search.title' | t }}</button>
+    </div>
+  </div>
+</div>
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/404
-{% endcomment %}
+{% stylesheet %}
+  .page-404 {
+    padding-block: calc(var(--section-spacing) * 1.2);
+    text-align: center;
+  }
 
-<h1>{{ '404.title' | t }}</h1>
+  .page-404__code {
+    margin: 0 0 1.6rem;
+    font-family: var(--font-heading--family);
+    font-size: clamp(8rem, 16vw, 16rem);
+    line-height: 0.8;
+    color: var(--color-border);
+  }
 
-<p>
-  {{ '404.not_found' | t }}
-</p>
+  .page-404__text {
+    margin-bottom: 3.2rem;
+    font-size: 1.6rem;
+    color: var(--color-muted);
+  }
 
-<a href="{{ routes.all_products_collection_url }}">
-  {{ '404.back_to_shopping' | t }}
-</a>
+  .page-404__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
   "name": "t:general.404",
+  "tag": "section",
+  "class": "section-404",
   "settings": []
 }
 {% endschema %}

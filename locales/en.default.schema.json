@@ -5,6 +5,7 @@
     "block": "Block",
     "blog": "Blog",
     "cart": "Cart",
+    "cart_drawer": "Cart drawer",
     "collection": "Collection",
     "collections": "Collections",
     "collection_card": "Collection card",
@@ -13,6 +14,7 @@
     "column": "Column",
     "content": "Content",
     "custom_section": "Custom section",
+    "favicon": "Favicon",
     "fonts": "Fonts",
     "footer": "Footer",
     "group": "Group",
@@ -21,33 +23,101 @@
     "main": "Main",
     "page": "Page",
     "password": "Password",
-    "primary": "Primary",
     "product": "Product",
+    "product_cards": "Product cards",
     "row": "Row",
     "search": "Search",
     "secondary": "Secondary",
     "section": "Section",
     "settings": "Settings",
     "sidebar": "Sidebar",
+    "social": "Social media",
+    "style": "Style",
     "text": "Text",
     "theme": "Theme",
     "typography": "Typography"
   },
   "labels": {
+    "accent": "Accent",
+    "accent_contrast": "Accent text",
+    "align_center": "Center the heading",
     "alignment": "Alignment",
+    "announcement": "Announcement bar",
+    "announcement_link": "Announcement link",
+    "announcement_text": "Announcement text",
+    "author": "Author",
     "background": "Background",
-    "foreground": "Foreground",
+    "body_font": "Body font",
+    "body_font_size": "Body font size",
+    "border": "Border",
+    "button_corner_radius": "Button corner radius",
+    "button_label": "Button label",
+    "button_link": "Button link",
+    "card_corner_radius": "Card corner radius",
+    "collection": "Collection",
+    "columns": "Columns",
+    "description_open": "Description open by default",
+    "detail": "Detail",
+    "enable_filtering": "Enable filtering",
+    "enable_sorting": "Enable sorting",
+    "eyebrow": "Eyebrow",
+    "favicon": "Favicon",
+    "footer_background": "Footer background",
+    "footer_foreground": "Footer text",
+    "foreground": "Text",
     "grid_gap": "Grid spacing",
     "grid_item_width": "Grid item width",
+    "header_background": "Header background",
+    "heading": "Heading",
+    "heading_font": "Heading font",
+    "heading_scale": "Heading scale",
+    "height": "Height",
+    "icon": "Icon",
+    "image": "Image",
+    "image_mobile": "Mobile image",
+    "image_ratio": "Image ratio",
     "input_corner_radius": "Input corner radius",
+    "layout": "Layout",
     "layout_direction": "Layout direction",
+    "link": "Link",
+    "link_label": "Link label",
+    "logo": "Logo",
+    "logo_width": "Logo width",
     "menu": "Menu",
+    "muted_text": "Muted text",
+    "overlay": "Image overlay",
     "padding": "Padding",
     "page_margin": "Page margin",
     "page_width": "Page width",
+    "products_to_show": "Products to show",
+    "quote": "Quote",
+    "rating": "Rating",
+    "returns_note": "Returns note",
+    "returns_text": "Returns text",
+    "section_spacing": "Section spacing",
+    "shipping_note": "Shipping note",
+    "shipping_text": "Shipping text",
+    "show_account": "Show account",
+    "show_announcement": "Show announcement bar",
+    "show_arrows": "Show arrows",
+    "show_author": "Show author",
+    "show_banner": "Show collection banner",
+    "show_description": "Show description",
+    "show_dynamic_checkout": "Show dynamic checkout",
+    "show_excerpt": "Show excerpt",
     "show_payment_icons": "Show payment icons",
+    "show_quantity": "Show quantity selector",
+    "show_quick_add": "Show quick add",
+    "show_search": "Show search",
+    "show_second_image": "Show second image on hover",
+    "show_sku": "Show SKU",
+    "show_social_icons": "Show social icons",
+    "show_vendor": "Show vendor",
+    "show_view_all": "Show view all link",
+    "text": "Text",
+    "text_color": "Text color",
     "text_style": "Text style",
-    "text": "Text"
+    "title": "Title"
   },
   "options": {
     "alignment": {
@@ -59,18 +129,88 @@
       "horizontal": "Horizontal",
       "vertical": "Vertical"
     },
+    "icons": {
+      "truck": "Truck",
+      "leaf": "Leaf",
+      "award": "Award",
+      "refresh": "Refresh",
+      "heart": "Heart",
+      "gift": "Gift",
+      "lock": "Lock",
+      "tag": "Tag"
+    },
+    "layout": {
+      "image_left": "Image left",
+      "image_right": "Image right"
+    },
     "page_width": {
       "narrow": "Narrow",
+      "default": "Default",
       "wide": "Wide"
+    },
+    "ratio": {
+      "square": "Square",
+      "portrait": "Portrait",
+      "landscape": "Landscape",
+      "adapt": "Adapt to image"
+    },
+    "scheme": {
+      "default": "Default",
+      "soft": "Soft",
+      "dark": "Dark",
+      "accent": "Accent",
+      "light": "Light text"
     },
     "size": {
       "large": "Large",
+      "medium": "Medium",
       "small": "Small"
     },
     "text_style": {
       "title": "Title",
       "subtitle": "Subtitle",
       "normal": "Normal text"
+    }
+  },
+  "sections": {
+    "hero": {
+      "name": "Hero slideshow"
     },
+    "featured_collection": {
+      "name": "Featured collection"
+    },
+    "collection_list": {
+      "name": "Collection list"
+    },
+    "image_with_text": {
+      "name": "Image with text"
+    },
+    "features": {
+      "name": "Icon columns"
+    },
+    "testimonials": {
+      "name": "Testimonials"
+    },
+    "newsletter": {
+      "name": "Newsletter"
+    },
+    "rich_text": {
+      "name": "Rich text"
+    },
+    "product_recommendations": {
+      "name": "Product recommendations"
+    }
+  },
+  "blocks": {
+    "slide": "Slide",
+    "collection_card": "Collection card",
+    "feature": "Feature",
+    "testimonial": "Testimonial",
+    "menu": "Menu",
+    "text": "Text",
+    "newsletter": "Newsletter"
+  },
+  "info": {
+    "favicon": "Shown in browser tabs and bookmarks."
   }
 }

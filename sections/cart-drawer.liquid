@@ -1,0 +1,232 @@
+<cart-drawer class="cart-drawer">
+  <dialog id="CartDrawer" class="cart-drawer__dialog" aria-label="{{ 'cart.title' | t }}">
+    <div class="cart-drawer__inner">
+      <header class="cart-drawer__header">
+        <h2 class="cart-drawer__title">
+          {{ 'cart.title' | t }}
+          <span class="cart-drawer__count" data-cart-drawer-count>{{ cart.item_count }}</span>
+        </h2>
+        <button class="icon-button" type="button" data-cart-drawer-close aria-label="{{ 'general.close' | t }}">
+          {% render 'icon', name: 'close' %}
+        </button>
+      </header>
+
+      <div class="cart-drawer__body">
+        {% if cart.item_count > 0 %}
+          <div class="cart-drawer__items">
+            {% for item in cart.items %}
+              {% render 'cart-line-item', item: item, line: forloop.index, compact: true %}
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="cart-drawer__empty">
+            {% render 'icon', name: 'cart', class: 'cart-drawer__empty-icon' %}
+            <p>{{ 'cart.empty' | t }}</p>
+            <button class="button" type="button" data-cart-drawer-close>
+              {{ 'cart.continue_shopping' | t }}
+            </button>
+          </div>
+        {% endif %}
+      </div>
+
+      {% if cart.item_count > 0 %}
+        <footer class="cart-drawer__footer">
+          <div class="cart-drawer__subtotal">
+            <span>{{ 'cart.subtotal' | t }}</span>
+            <span data-cart-subtotal>{{ cart.total_price | money }}</span>
+          </div>
+          <p class="cart-drawer__taxes">{{ 'cart.taxes_and_shipping' | t }}</p>
+          <form action="{{ routes.cart_url }}" method="post">
+            <button class="button button--full" type="submit" name="checkout">
+              {{ 'cart.checkout' | t }}
+            </button>
+          </form>
+          <a class="cart-drawer__view-cart" href="{{ routes.cart_url }}">
+            {{ 'cart.view_cart' | t }}
+          </a>
+        </footer>
+      {% endif %}
+    </div>
+  </dialog>
+
+  <div class="cart-toast" id="CartToast" role="status" aria-live="polite"></div>
+</cart-drawer>
+
+{% stylesheet %}
+  .cart-drawer__dialog {
+    width: min(46rem, 94vw);
+    max-width: 100%;
+    height: 100%;
+    max-height: 100%;
+    margin: 0 0 0 auto;
+    border-radius: 0;
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+
+  .cart-drawer__dialog[open] {
+    animation: cart-drawer-in 0.3s ease;
+  }
+
+  .cart-drawer__dialog::backdrop {
+    background-color: rgba(20, 17, 14, 0.45);
+  }
+
+  @keyframes cart-drawer-in {
+    from {
+      transform: translateX(100%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  .cart-drawer__inner {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .cart-drawer__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem 2.4rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .cart-drawer__title {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin: 0;
+    font-size: 2.4rem;
+  }
+
+  .cart-drawer__count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.2rem;
+    height: 2.2rem;
+    padding: 0 0.5rem;
+    border-radius: 999px;
+    background-color: var(--color-accent);
+    color: var(--color-accent-contrast);
+    font-family: var(--font-body--family);
+    font-size: 1.1rem;
+    font-weight: 700;
+  }
+
+  .cart-drawer__body {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 2.4rem;
+  }
+
+  .cart-drawer__empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.6rem;
+    height: 100%;
+    text-align: center;
+    color: var(--color-muted);
+  }
+
+  .cart-drawer__empty-icon {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .cart-drawer__empty p {
+    margin: 0;
+    font-size: 1.5rem;
+  }
+
+  .cart-drawer__footer {
+    padding: 2rem 2.4rem 2.4rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .cart-drawer__subtotal {
+    display: flex;
+    justify-content: space-between;
+    font-size: 1.6rem;
+    font-weight: 600;
+  }
+
+  .cart-drawer__taxes {
+    margin: 0.4rem 0 1.6rem;
+    font-size: 1.2rem;
+    color: var(--color-muted);
+  }
+
+  .cart-drawer__view-cart {
+    display: block;
+    margin-top: 1.2rem;
+    text-align: center;
+    font-size: 1.3rem;
+    text-underline-offset: 0.25em;
+  }
+
+  .cart-toast {
+    position: fixed;
+    right: 2rem;
+    bottom: 2rem;
+    z-index: 200;
+    max-width: 34rem;
+    padding: 1.2rem 1.8rem;
+    border-radius: var(--radius-input);
+    background-color: var(--color-foreground);
+    color: var(--color-background);
+    font-size: 1.3rem;
+    box-shadow: 0 12px 30px rgba(20, 17, 14, 0.25);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(1rem);
+    transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s;
+  }
+
+  .cart-toast.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+
+  .cart-toast.is-error {
+    background-color: var(--color-sale);
+    color: #fff;
+  }
+
+  .button.is-loading {
+    position: relative;
+    color: transparent;
+  }
+
+  .button.is-loading::after {
+    content: '';
+    position: absolute;
+    width: 1.6rem;
+    height: 1.6rem;
+    border: 2px solid currentcolor;
+    border-top-color: transparent;
+    border-radius: 50%;
+    animation: button-spin 0.7s linear infinite;
+    color: var(--color-accent-contrast);
+  }
+
+  @keyframes button-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:general.cart_drawer",
+  "settings": []
+}
+{% endschema %}

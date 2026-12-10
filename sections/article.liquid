@@ -1,68 +1,201 @@
-{% comment %}
-  This section is used in the article template to render the article page, which
-  displays the full content of the blog post and can optionally include a
-  comments section for customers (not shown in this example).
+<div class="section article-page">
+  <div class="page-width page-width--narrow">
+    {% render 'breadcrumbs' %}
 
-  https://shopify.dev/docs/storefronts/themes/architecture/templates/article
-{% endcomment %}
+    <header class="article-page__header">
+      <p class="eyebrow">
+        <time datetime="{{ article.published_at | date: '%Y-%m-%d' }}">
+          {{ article.published_at | date: format: 'date' }}
+        </time>
+      </p>
+      <h1 class="article-page__title">{{ article.title }}</h1>
+      {% assign published_date = article.published_at | date: format: 'date' %}
+      <p class="article-page__meta">{{ 'blog.article_metadata_html' | t: date: published_date, author: article.author }}</p>
+    </header>
 
-{% if article.image %}
-  {{ article.image | image_url: width: 1000 | image_tag }}
-{% endif %}
+    {% if article.image %}
+      <div class="article-page__image">
+        {{ article.image | image_url: width: 1600 | image_tag: loading: 'eager', widths: '700, 1000, 1400, 1600', sizes: '(min-width: 990px) 78rem, 100vw', alt: article.image.alt }}
+      </div>
+    {% endif %}
 
-<h1>{{ article.title }}</h1>
+    <div class="article-page__content rte">
+      {{ article.content }}
+    </div>
 
-{% assign date = article.published_at | time_tag: format: 'date' %}
-<p>{{ 'blog.article_metadata_html' | t: date: date, author: article.author }}</p>
+    {% if article.tags.size > 0 %}
+      <div class="article-page__tags">
+        {% for tag in article.tags %}
+          <a href="{{ blog.url }}/tagged/{{ tag | handleize }}">{{ tag }}</a>
+        {% endfor %}
+      </div>
+    {% endif %}
 
-{{ article.content }}
+    {% if blog.comments_enabled? %}
+      <section class="article-comments" id="comments">
+        <h2 class="article-comments__title">
+          {{ 'blog.article_comments' | t }}
+          <span>({{ article.comments_count }})</span>
+        </h2>
 
-{% if blog.comments_enabled? %}
-  <h2>{{ 'blog.article_comments' | t }}</h2>
+        {% paginate article.comments by 10 %}
+          {% for comment in article.comments %}
+            <div class="comment">
+              <p class="comment__meta">
+                <strong>{{ comment.author }}</strong>
+                <time datetime="{{ comment.created_at | date: '%Y-%m-%d' }}">
+                  {{ comment.created_at | date: format: 'date' }}
+                </time>
+              </p>
+              <div class="comment__content rte">{{ comment.content }}</div>
+            </div>
+          {% endfor %}
 
-  <div id="comments">
-    {% paginate article.comments by 10 %}
-      {% for comment in article.comments %}
-        <div>
-          <p>{{ comment.author }}</p>
-          <p>
-            {{- comment.created_at | time_tag: format: 'date' -}}
-          </p>
-          <p>{{ comment.content }}</p>
-        </div>
-      {% endfor %}
+          {% if paginate.pages > 1 %}
+            <nav class="pagination" aria-label="{{ 'general.pagination' | t }}">
+              {{ paginate | default_pagination }}
+            </nav>
+          {% endif %}
+        {% endpaginate %}
 
-      {{ paginate | default_pagination: anchor: 'comments' }}
-    {% endpaginate %}
+        {% form 'new_comment', article, class: 'comment-form' %}
+          <h2 class="article-comments__title">{{ 'blog.comment_form_title' | t }}</h2>
+
+          {% if form.posted_successfully? %}
+            <p class="form-message form-message--success">{{ 'blog.comment_success' | t }}</p>
+          {% endif %}
+
+          {% if form.errors %}
+            <div class="form-message form-message--error" role="alert">
+              {{ form.errors | default_errors }}
+            </div>
+          {% endif %}
+
+          <div class="comment-form__grid">
+            <div class="field">
+              <label for="CommentAuthor">{{ 'blog.comment_form_name' | t }}</label>
+              <input id="CommentAuthor" type="text" name="comment[author]" value="{{ form.author }}" required>
+            </div>
+
+            <div class="field">
+              <label for="CommentEmail">{{ 'blog.comment_form_email' | t }}</label>
+              <input id="CommentEmail" type="email" name="comment[email]" value="{{ form.email }}" required>
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="CommentBody">{{ 'blog.comment_form_body' | t }}</label>
+            <textarea id="CommentBody" name="comment[body]" required>{{ form.body }}</textarea>
+          </div>
+
+          <button class="button" type="submit">{{ 'blog.comment_form_submit' | t }}</button>
+        {% endform %}
+      </section>
+    {% endif %}
   </div>
+</div>
 
-  {% form 'new_comment', article %}
-    <h2>{{ 'blog.comment_form_title' | t }}</h2>
+{% stylesheet %}
+  .article-page__header {
+    margin-bottom: 3.2rem;
+    text-align: center;
+  }
 
-    {{ form.errors | default_errors }}
+  .article-page__title {
+    margin-bottom: 1.2rem;
+    font-size: clamp(3.4rem, 4.6vw, 5.6rem);
+  }
 
-    <div>
-      <label for="author">{{ 'blog.comment_form_name' | t }}</label>
-      <input type="text" name="comment[author]" id="author" value="{{ form.author }}" required>
-    </div>
+  .article-page__meta {
+    margin: 0;
+    font-size: 1.2rem;
+    letter-spacing: 0.04em;
+    color: var(--color-muted);
+  }
 
-    <div>
-      <label for="email">{{ 'blog.comment_form_email' | t }}</label>
-      <input type="email" name="comment[email]" id="email" value="{{ form.email }}" required>
-    </div>
+  .article-page__image {
+    margin-bottom: 4rem;
+    overflow: hidden;
+    border-radius: var(--radius-card);
+  }
 
-    <div>
-      <label for="body">{{ 'blog.comment_form_body' | t }}</label>
-      <textarea name="comment[body]" id="body" required>{{ form.body }}</textarea>
-    </div>
+  .article-page__image img {
+    width: 100%;
+  }
 
-    <input type="submit" value="{{ 'blog.comment_form_submit' | t }}">
-  {% endform %}
-{% endif %}
+  .article-page__content {
+    font-size: 1.7rem;
+  }
+
+  .article-page__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-top: 3.2rem;
+  }
+
+  .article-page__tags a {
+    padding: 0.5rem 1.2rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-button);
+    font-size: 1.2rem;
+    text-decoration: none;
+  }
+
+  .article-comments {
+    margin-top: 5.6rem;
+    padding-top: 3.2rem;
+    border-top: 1px solid var(--color-border);
+  }
+
+  .article-comments__title {
+    margin-bottom: 2rem;
+    font-size: 2.8rem;
+  }
+
+  .comment {
+    padding-block: 1.6rem;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .comment__meta {
+    display: flex;
+    gap: 1.2rem;
+    font-size: 1.3rem;
+    color: var(--color-muted);
+  }
+
+  .comment__content {
+    font-size: 1.5rem;
+  }
+
+  .comment-form {
+    display: grid;
+    gap: 1.6rem;
+    margin-top: 4rem;
+  }
+
+  .comment-form__grid {
+    display: grid;
+    gap: 1.6rem;
+  }
+
+  @media (min-width: 750px) {
+    .comment-form__grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .comment-form .button {
+    justify-self: start;
+  }
+{% endstylesheet %}
 
 {% schema %}
 {
   "name": "t:general.article",
+  "tag": "section",
+  "class": "section-article",
   "settings": []
 }
 {% endschema %}

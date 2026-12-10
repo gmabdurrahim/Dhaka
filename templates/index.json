@@ -1,20 +1,157 @@
-/*
- * ------------------------------------------------------------
- * IMPORTANT: The contents of this file are auto-generated.
- *
- * This file may be updated by the Shopify admin theme editor
- * or related systems. Please exercise caution as any changes
- * made to this file may be overwritten.
- * ------------------------------------------------------------
- */
 {
   "sections": {
-    "main": {
-      "type": "hello-world",
-      "settings": {}
+    "hero": {
+      "type": "hero",
+      "settings": {
+        "height": "large",
+        "show_arrows": true
+      },
+      "blocks": {
+        "slide_1": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "New season",
+            "heading": "Made for the everyday",
+            "text": "<p>Quiet essentials in natural fabrics, cut to last.</p>",
+            "button_label": "Shop the collection",
+            "alignment": "left",
+            "scheme": "dark",
+            "overlay": 35
+          }
+        },
+        "slide_2": {
+          "type": "slide",
+          "settings": {
+            "eyebrow": "The studio",
+            "heading": "Small batch, big care",
+            "text": "<p>Natural materials and honest making, from our studio to your wardrobe.</p>",
+            "button_label": "Our story",
+            "alignment": "center",
+            "scheme": "dark",
+            "overlay": 40
+          }
+        }
+      },
+      "block_order": ["slide_1", "slide_2"]
+    },
+    "featured_collection": {
+      "type": "featured-collection",
+      "settings": {
+        "eyebrow": "The edit",
+        "heading": "New arrivals",
+        "text": "<p>Fresh pieces for the season, chosen with care.</p>",
+        "products_limit": 4,
+        "columns": "four",
+        "show_view_all": true
+      }
+    },
+    "collection_list": {
+      "type": "collection-list",
+      "settings": {
+        "eyebrow": "Shop by category",
+        "heading": "Find your everyday",
+        "columns": "three",
+        "card_ratio": "portrait"
+      },
+      "blocks": {
+        "card_1": { "type": "collection_card", "settings": { "link_label": "Shop now" } },
+        "card_2": { "type": "collection_card", "settings": { "link_label": "Shop now" } },
+        "card_3": { "type": "collection_card", "settings": { "link_label": "Shop now" } }
+      },
+      "block_order": ["card_1", "card_2", "card_3"]
+    },
+    "story": {
+      "type": "image-with-text",
+      "settings": {
+        "image_ratio": "portrait",
+        "layout": "left",
+        "scheme": "soft",
+        "eyebrow": "Our story",
+        "heading": "Slow made, made to stay",
+        "text": "<p>We work with small makers and natural materials to create pieces that feel good and last for years. No trend chasing, just thoughtful design.</p>",
+        "button_label": "Read our story"
+      }
+    },
+    "features": {
+      "type": "features",
+      "settings": {
+        "columns": "four"
+      },
+      "blocks": {
+        "feature_1": {
+          "type": "feature",
+          "settings": { "icon": "truck", "heading": "Free shipping", "text": "On all orders over $75" }
+        },
+        "feature_2": {
+          "type": "feature",
+          "settings": { "icon": "leaf", "heading": "Natural materials", "text": "Chosen for comfort and long life" }
+        },
+        "feature_3": {
+          "type": "feature",
+          "settings": { "icon": "refresh", "heading": "Easy returns", "text": "30 days to change your mind" }
+        },
+        "feature_4": {
+          "type": "feature",
+          "settings": { "icon": "award", "heading": "Small batch", "text": "Made with care, never rushed" }
+        }
+      },
+      "block_order": ["feature_1", "feature_2", "feature_3", "feature_4"]
+    },
+    "testimonials": {
+      "type": "testimonials",
+      "settings": {
+        "eyebrow": "Kind words",
+        "heading": "What our customers say",
+        "scheme": "soft"
+      },
+      "blocks": {
+        "quote_1": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "<p>The quality is beautiful and it arrived so quickly. I wear it almost every day.</p>",
+            "author": "Nadia R.",
+            "detail": "Verified buyer"
+          }
+        },
+        "quote_2": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "<p>Beautifully made and the fit is perfect. This is my third order.</p>",
+            "author": "Amir H.",
+            "detail": "Verified buyer"
+          }
+        },
+        "quote_3": {
+          "type": "testimonial",
+          "settings": {
+            "rating": 5,
+            "quote": "<p>Thoughtful packaging, lovely fabric, and a team that cares. Highly recommend.</p>",
+            "author": "Sara K.",
+            "detail": "Verified buyer"
+          }
+        }
+      },
+      "block_order": ["quote_1", "quote_2", "quote_3"]
+    },
+    "newsletter": {
+      "type": "newsletter",
+      "settings": {
+        "eyebrow": "Stay in touch",
+        "heading": "Join our list",
+        "text": "<p>Be first to know about new arrivals, restocks and stories from the studio.</p>",
+        "scheme": "soft"
+      }
     }
   },
   "order": [
-    "main"
+    "hero",
+    "featured_collection",
+    "collection_list",
+    "story",
+    "features",
+    "testimonials",
+    "newsletter"
   ]
 }

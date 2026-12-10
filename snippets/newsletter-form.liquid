@@ -1,0 +1,73 @@
+{% doc %}
+  Renders a newsletter signup form.
+
+  @param {string} [id] - A unique id for the input
+
+  @example
+  {% render 'newsletter-form', id: 'FooterNewsletter' %}
+{% enddoc %}
+
+{% liquid
+  assign input_id = id | default: 'NewsletterEmail'
+%}
+
+{% form 'customer', class: 'newsletter-form' %}
+  <input type="hidden" name="contact[tags]" value="newsletter">
+
+  {% if form.posted_successfully? %}
+    <p class="form-message form-message--success" role="status">
+      {{ 'newsletter.success' | t }}
+    </p>
+  {% elsif form.errors %}
+    <div class="form-message form-message--error" role="alert">
+      {{ form.errors | default_errors }}
+    </div>
+  {% endif %}
+
+  <div class="newsletter-form__row">
+    <label class="visually-hidden" for="{{ input_id }}">{{ 'newsletter.email' | t }}</label>
+    <input
+      class="newsletter-form__input"
+      id="{{ input_id }}"
+      type="email"
+      name="contact[email]"
+      value="{{ form.email }}"
+      placeholder="{{ 'newsletter.placeholder' | t }}"
+      autocomplete="email"
+      required
+    >
+    <button class="button newsletter-form__button" type="submit">
+      {{ 'newsletter.submit' | t }}
+    </button>
+  </div>
+{% endform %}
+
+{% stylesheet %}
+  .newsletter-form__row {
+    display: flex;
+    gap: 0.8rem;
+  }
+
+  .newsletter-form__input {
+    flex: 1 1 auto;
+    min-width: 0;
+    min-height: 4.8rem;
+    padding: 1rem 1.6rem;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-button);
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-size: 1.4rem;
+  }
+
+  .newsletter-form__button {
+    flex: 0 0 auto;
+    min-height: 4.8rem;
+  }
+
+  @media (max-width: 479px) {
+    .newsletter-form__row {
+      flex-direction: column;
+    }
+  }
+{% endstylesheet %}

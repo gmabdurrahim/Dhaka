@@ -1,0 +1,102 @@
+{% doc %}
+  Renders a product card.
+
+  @param {product} product - The product to show
+  @param {number} [index] - The position of the card in a list
+  @param {boolean} [show_quick_add] - Override the global quick add setting
+  @param {boolean} [lazy] - Lazy load the images
+
+  @example
+  {% render 'product-card', product: product %}
+{% enddoc %}
+
+{% liquid
+  assign card_index = index | default: 0
+  assign ratio = settings.card_image_ratio
+  assign quick_add = show_quick_add
+  if quick_add == nil
+    assign quick_add = settings.show_quick_add
+  endif
+  assign loading = 'lazy'
+  if lazy == false or card_index < 2
+    assign loading = 'eager'
+  endif
+
+  assign ratio_class = 'product-card__media--' | append: ratio
+  assign selected_variant = product.selected_or_first_available_variant
+  assign on_sale = false
+  if product.compare_at_price_max > product.price_min
+    assign on_sale = true
+  endif
+  assign sold_out = true
+  if product.available
+    assign sold_out = false
+  endif
+  assign second_image = product.media[1].preview_image
+
+  assign save_percent = 0
+  if selected_variant.compare_at_price > selected_variant.price
+    assign save_difference = selected_variant.compare_at_price | minus: selected_variant.price
+    assign save_percent = save_difference | times: 100 | divided_by: selected_variant.compare_at_price
+  endif
+%}
+
+<article class="product-card{% if sold_out %} product-card--sold-out{% endif %}{% if settings.show_second_image and second_image %} product-card--has-hover{% endif %}">
+  <div class="product-card__media-wrapper">
+    <a class="product-card__media-link" href="{{ product.url }}" aria-label="{{ product.title | escape }}">
+    <div class="product-card__media {{ ratio_class }}">
+      {% if product.featured_image %}
+        {{ product.featured_image | image_url: width: 900 | image_tag: loading: loading, widths: '300, 400, 500, 700, 900', sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw', class: 'product-card__image product-card__image--main', alt: product.featured_image.alt }}
+      {% else %}
+        {{ 'product-1' | placeholder_svg_tag: 'product-card__placeholder' }}
+      {% endif %}
+
+      {% if settings.show_second_image and second_image and product.featured_image != second_image %}
+        {{ second_image | image_url: width: 900 | image_tag: loading: 'lazy', widths: '300, 400, 500, 700, 900', sizes: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw', class: 'product-card__image product-card__image--hover', alt: second_image.alt }}
+      {% endif %}
+
+      <div class="product-card__badges">
+        {% if sold_out %}
+          <span class="badge badge--sold-out">{{ 'products.card.sold_out' | t }}</span>
+        {% elsif on_sale %}
+          {% if save_percent > 0 %}
+            <span class="badge badge--sale">-{{ save_percent }}%</span>
+          {% else %}
+            <span class="badge badge--sale">{{ 'products.card.sale' | t }}</span>
+          {% endif %}
+        {% endif %}
+        {% if product.tags contains 'new' or product.tags contains 'New' %}
+          <span class="badge badge--accent">{{ 'products.card.new' | t }}</span>
+        {% endif %}
+      </div>
+      </div>
+    </a>
+
+    {% if quick_add and sold_out == false %}
+    <div class="product-card__quick-add">
+      {% if product.has_only_default_variant %}
+        {% form 'product', product, class: 'quick-add-form', data-ajax-cart: '' %}
+          <input type="hidden" name="id" value="{{ selected_variant.id }}">
+          <button class="button button--small button--full" type="submit">
+            {{ 'products.card.quick_add' | t }}
+          </button>
+        {% endform %}
+      {% else %}
+        <a class="button button--small button--full" href="{{ product.url }}">
+          {{ 'products.card.choose_options' | t }}
+          </a>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="product-card__content">
+    {% if settings.show_vendor and product.vendor != blank %}
+      <p class="product-card__vendor">{{ product.vendor }}</p>
+    {% endif %}
+    <h3 class="product-card__title">
+      <a href="{{ product.url }}">{{ product.title }}</a>
+    </h3>
+    {% render 'price', product: product %}
+  </div>
+</article>

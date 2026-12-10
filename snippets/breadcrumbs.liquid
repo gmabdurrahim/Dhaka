@@ -1,0 +1,70 @@
+{% doc %}
+  Renders breadcrumb navigation for the current page.
+
+  @example
+  {% render 'breadcrumbs' %}
+{% enddoc %}
+
+<nav class="breadcrumbs" aria-label="{{ 'general.breadcrumbs' | t }}">
+  <ol>
+    <li><a href="{{ routes.root_url }}">{{ 'general.home' | t }}</a></li>
+
+    {% case request.page_type %}
+      {% when 'product' %}
+        {% if collection %}
+          <li><a href="{{ collection.url }}">{{ collection.title }}</a></li>
+        {% endif %}
+        <li aria-current="page">{{ product.title }}</li>
+      {% when 'collection' %}
+        <li aria-current="page">{{ collection.title }}</li>
+      {% when 'blog' %}
+        <li aria-current="page">{{ blog.title }}</li>
+      {% when 'article' %}
+        <li><a href="{{ blog.url }}">{{ blog.title }}</a></li>
+        <li aria-current="page">{{ article.title }}</li>
+      {% when 'page' %}
+        <li aria-current="page">{{ page.title }}</li>
+      {% when 'search' %}
+        <li aria-current="page">{{ 'search.title' | t }}</li>
+      {% when 'list-collections' %}
+        <li aria-current="page">{{ 'collections.title' | t }}</li>
+    {% endcase %}
+  </ol>
+</nav>
+
+{% stylesheet %}
+  .breadcrumbs {
+    margin-bottom: 2.4rem;
+    font-size: 1.2rem;
+    letter-spacing: 0.04em;
+    color: var(--color-muted);
+  }
+
+  .breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .breadcrumbs li {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.8rem;
+  }
+
+  .breadcrumbs li + li::before {
+    content: '/';
+    color: var(--color-border);
+  }
+
+  .breadcrumbs a {
+    text-decoration: none;
+  }
+
+  .breadcrumbs a:hover {
+    color: var(--color-foreground);
+  }
+{% endstylesheet %}

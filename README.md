@@ -5,7 +5,7 @@
   Dhaka — Shopify Theme
 </h1>
 
-A minimal, modular Shopify Online Store 2.0 theme (**Dhaka**), built on top of the [Shopify Skeleton Theme](https://github.com/Shopify/skeleton-theme) with maintainability, performance, and Shopify's theme development best practices in mind.
+A complete, modular Shopify Online Store 2.0 theme (**Dhaka**), built on top of the [Shopify Skeleton Theme](https://github.com/Shopify/skeleton-theme) with maintainability, performance, and Shopify's theme development best practices in mind. The design and feature set take inspiration from premium themes such as Minimog: editorial layouts, a sticky header with mega menu, quick add, AJAX cart drawer, faceted collection filtering, and rich merchandising sections.
 
 <p align="center">
   <a href="./LICENSE.md"><img src="https://img.shields.io/badge/License-MIT-green.svg" alt="License"></a>
@@ -20,10 +20,12 @@ Dhaka is structured around Shopify's modern theme architecture using JSON templa
 ### Key Features
 
 - **Online Store 2.0 Ready** — JSON templates across core storefront pages (`index`, `product`, `collection`, `list-collections`, `cart`, `page`, `blog`, `article`, `search`, `password`, `404`).
-- **Modular Sections & Blocks** — Includes header/footer section groups, customizable sections (`custom-section`, `hello-world`, `product`, `collection`, `cart`, etc.), and reusable theme blocks (`group`, `text`).
-- **Component-Scoped Assets** — Separates essential global styles into `assets/critical.css` while keeping section/block styling modular.
-- **Theme Check Configured** — Pre-configured with `.theme-check.yml` (`theme-check:recommended`) to enforce Shopify Liquid and schema best practices.
-- **Localization Ready** — Supports theme and schema translations via `locales/en.default.json` and `locales/en.default.schema.json`.
+- **Merchandising Sections** — Hero slideshow, featured collection, collection list, image with text, icon columns, testimonials, newsletter, rich text, and product recommendations, each editable in the theme editor.
+- **Product Experience** — Responsive media gallery, variant picker with live price and availability, quick add, dynamic checkout, and product recommendations.
+- **Shopping Features** — Sticky header with dropdown navigation, announcement bar, search dialog, mobile menu drawer, AJAX cart drawer, cart page, faceted collection filtering and sorting.
+- **Design System** — Global color, typography, spacing, radius, and product card settings exposed in the theme editor, with responsive layouts throughout.
+- **Theme Check Configured** — Pre-configured with `.theme-check.yml` (`theme-check:recommended`) and passes with no offenses.
+- **Localization Ready** — All storefront and schema text lives in `locales/en.default.json` and `locales/en.default.schema.json`.
 
 ## Getting Started
 

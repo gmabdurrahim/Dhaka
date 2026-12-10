@@ -1,0 +1,93 @@
+{% doc %}
+  Renders a cart line item for the cart drawer and the cart page.
+
+  @param {line_item} item - The cart line item
+  @param {number} line - The 1-based line index
+  @param {boolean} [compact] - Use the compact drawer layout
+
+  @example
+  {% render 'cart-line-item', item: item %}
+{% enddoc %}
+
+{% liquid
+  assign product_title = item.product.title
+  unless item.product.has_only_default_variant
+    assign variant_title = item.variant.title
+  endunless
+%}
+
+<div class="cart-item{% if compact %} cart-item--compact{% endif %}" data-cart-item data-line="{{ line }}">
+  <a class="cart-item__image media" href="{{ item.url }}" tabindex="-1" aria-hidden="true">
+    {% if item.image %}
+      {{ item.image | image_url: width: 240 | image_tag: loading: 'lazy', widths: '120, 180, 240', sizes: '90px', alt: item.image.alt }}
+    {% else %}
+      {{ 'product-1' | placeholder_svg_tag: 'cart-item__placeholder' }}
+    {% endif %}
+  </a>
+
+  <div class="cart-item__content">
+    <div class="cart-item__heading">
+      <div>
+        <a class="cart-item__title" href="{{ item.url }}">{{ product_title }}</a>
+        {% if variant_title %}
+          <p class="cart-item__variant">{{ variant_title }}</p>
+        {% endif %}
+        {% if item.selling_plan_allocation %}
+          <p class="cart-item__variant">{{ item.selling_plan_allocation.selling_plan.name }}</p>
+        {% endif %}
+        {% for property in item.properties %}
+          {% assign property_first_char = property.first | slice: 0 %}
+          {% if property.last != blank and property_first_char != '_' %}
+            <p class="cart-item__variant">{{ property.first }}: {{ property.last }}</p>
+          {% endif %}
+        {% endfor %}
+      </div>
+      <div class="cart-item__price">
+        {% if item.original_line_price != item.final_line_price %}
+          <span>{{ item.final_line_price | money }}</span>
+          <s>{{ item.original_line_price | money }}</s>
+        {% else %}
+          {{ item.final_line_price | money }}
+        {% endif %}
+      </div>
+    </div>
+
+    <div class="cart-item__actions">
+      <div class="cart-item__quantity">
+        <button
+          class="cart-item__qty-button"
+          type="button"
+          aria-label="{{ 'products.quantity.decrease' | t }}"
+          data-cart-qty="-1"
+        >
+          {% render 'icon', name: 'minus', class: 'cart-item__qty-icon' %}
+        </button>
+        <span class="cart-item__qty-value" data-cart-qty-value>{{ item.quantity }}</span>
+        <button
+          class="cart-item__qty-button"
+          type="button"
+          aria-label="{{ 'products.quantity.increase' | t }}"
+          data-cart-qty="1"
+        >
+          {% render 'icon', name: 'plus', class: 'cart-item__qty-icon' %}
+        </button>
+      </div>
+
+      <button
+        class="cart-item__remove"
+        type="button"
+        data-cart-remove
+        data-line="{{ line }}"
+      >
+        {{ 'cart.remove' | t }}
+      </button>
+    </div>
+
+    {% for discount in item.line_level_discount_allocations %}
+      <p class="cart-item__discount">
+        {% render 'icon', name: 'tag', class: 'cart-item__qty-icon' %}
+        {{ discount.discount_application.title }} (-{{ discount.amount | money }})
+      </p>
+    {% endfor %}
+  </div>
+</div>

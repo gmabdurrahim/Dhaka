@@ -1,34 +1,115 @@
 {
   "404": {
-    "title": "404",
-    "not_found": "Page not found.",
+    "title": "Page not found",
+    "not_found": "The page you are looking for does not exist or has moved.",
     "back_to_shopping": "Back to shopping"
   },
+  "general": {
+    "home": "Home",
+    "menu": "Menu",
+    "close": "Close",
+    "search": "Search",
+    "account": "Account",
+    "open_submenu": "Open {{ title }} submenu",
+    "shop_all": "Shop all {{ title }}",
+    "previous": "Previous",
+    "next": "Next",
+    "go_to_slide": "Go to slide {{ number }}",
+    "view_all": "View all",
+    "skip_to_content": "Skip to content",
+    "pagination": "Pagination",
+    "breadcrumbs": "Breadcrumbs"
+  },
+  "products": {
+    "add_to_cart": "Add to cart",
+    "sold_out": "Sold out",
+    "unavailable": "Unavailable",
+    "sku": "SKU",
+    "description": "Description",
+    "shipping": "Shipping",
+    "returns": "Returns",
+    "tax_included": "Tax included. Shipping calculated at checkout.",
+    "price": {
+      "from": "From {{ price }}"
+    },
+    "card": {
+      "sold_out": "Sold out",
+      "sale": "Sale",
+      "new": "New",
+      "quick_add": "Quick add",
+      "choose_options": "Choose options"
+    },
+    "quantity": {
+      "label": "Quantity",
+      "decrease": "Decrease quantity",
+      "increase": "Increase quantity"
+    },
+    "gallery": {
+      "view_media": "View media {{ index }}"
+    },
+    "reviews": {
+      "rating": "Rated {{ rating }} out of 5"
+    }
+  },
+  "cart": {
+    "title": "Cart",
+    "checkout": "Checkout",
+    "update": "Update",
+    "remove": "Remove",
+    "empty": "Your cart is empty",
+    "empty_text": "Looks like you have not added anything yet.",
+    "continue_shopping": "Continue shopping",
+    "subtotal": "Subtotal",
+    "taxes_and_shipping": "Taxes and shipping calculated at checkout.",
+    "view_cart": "View cart",
+    "summary": "Order summary"
+  },
+  "collections": {
+    "title": "Collections",
+    "product_count": "{{ count }} products",
+    "filter": "Filter",
+    "price_from": "Price from",
+    "price_to": "Price to",
+    "apply": "Apply filters",
+    "sort_by": "Sort by",
+    "clear_all": "Clear all",
+    "empty_title": "Nothing here yet",
+    "empty_text": "There are no products in this collection right now.",
+    "continue_shopping": "Continue shopping",
+    "shop_now": "Shop now",
+    "default_title": "Collection"
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search products, articles and pages",
+    "submit": "Search",
+    "no_results": "No results found",
+    "try_again": "Try a different word or browse the full collection.",
+    "no_results_html": "No results found for {{ terms }}",
+    "results_for_html": "{{ count }} results for {{ terms }}"
+  },
   "blog": {
+    "read_more": "Read more",
+    "empty": "There are no articles yet.",
     "article_comments": "Comments",
     "article_metadata_html": "{{ date }} by {{ author }}",
     "comment_form_body": "Comment",
     "comment_form_email": "Email",
     "comment_form_name": "Name",
-    "comment_form_submit": "Post",
-    "comment_form_title": "Add a comment"
+    "comment_form_submit": "Post comment",
+    "comment_form_title": "Leave a comment",
+    "comment_success": "Thank you. Your comment has been posted."
   },
-  "cart": {
-    "checkout": "Checkout",
-    "title": "Cart",
-    "update": "Update",
-    "remove": "Remove"
+  "newsletter": {
+    "email": "Email",
+    "placeholder": "Your email address",
+    "submit": "Subscribe",
+    "success": "Thank you for subscribing."
   },
-  "customers": {
-    "login": {
-      "email": "Email",
-      "password": "Password",
-      "submit": "Sign in",
-      "title": "Login"
+  "sections": {
+    "featured_collection": {
+      "example_product": "Example product"
     }
-  },
-  "collections": {
-    "title": "Collections"
   },
   "gift_card": {
     "add_to_apple_wallet": "Add to Apple Wallet",
@@ -40,13 +121,8 @@
   "password": {
     "title": "This shop is private",
     "password": "Password",
-    "enter": "Enter"
-  },
-  "search": {
-    "title": "Search",
-    "placeholder": "Search articles, pages, or products",
-    "submit": "Search",
-    "no_results_html": "No results found for {{ terms }}",
-    "results_for_html": "{{ count }} results found for {{ terms }}"
+    "enter": "Enter",
+    "owner_question": "Are you the store owner?",
+    "owner_login": "Log in here"
   }
 }
