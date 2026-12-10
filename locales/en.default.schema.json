@@ -1,6 +1,7 @@
 {
   "general": {
     "404": "Not found",
+    "promotional": "Promotional",
     "article": "Article",
     "block": "Block",
     "blog": "Blog",
@@ -56,7 +57,12 @@
     "card_corner_radius": "Card corner radius",
     "collection": "Collection",
     "columns": "Columns",
+    "container_type": "Container type",
+    "custom_attributes": "Custom attributes",
+    "custom_classes": "Custom classes",
+    "custom_svg": "Custom SVG icon",
     "description_open": "Description open by default",
+    "direction": "Direction",
     "detail": "Detail",
     "enable_filtering": "Enable filtering",
     "enable_sorting": "Enable sorting",
@@ -73,10 +79,15 @@
     "heading_scale": "Heading scale",
     "height": "Height",
     "icon": "Icon",
+    "icon_size": "Icon size",
     "image": "Image",
+    "image_height": "Image height",
+    "image_link": "Image link",
     "image_mobile": "Mobile image",
     "image_ratio": "Image ratio",
     "input_corner_radius": "Input corner radius",
+    "item_gap": "Item gap",
+    "item_gap_mobile": "Item gap on mobile",
     "layout": "Layout",
     "layout_direction": "Layout direction",
     "link": "Link",
@@ -88,6 +99,8 @@
     "muted_text": "Muted text",
     "overlay": "Image overlay",
     "padding": "Padding",
+    "padding_bottom": "Padding bottom",
+    "padding_top": "Padding top",
     "page_margin": "Page margin",
     "page_width": "Page width",
     "products_to_show": "Products to show",
@@ -95,6 +108,7 @@
     "rating": "Rating",
     "returns_note": "Returns note",
     "returns_text": "Returns text",
+    "section_padding": "Section padding",
     "section_spacing": "Section spacing",
     "shipping_note": "Shipping note",
     "shipping_text": "Shipping text",
@@ -115,12 +129,18 @@
     "show_social_icons": "Show social icons",
     "show_vendor": "Show vendor",
     "show_view_all": "Show view all link",
+    "speed": "Speed",
     "text": "Text",
     "text_color": "Text color",
+    "text_size": "Text size",
     "text_style": "Text style",
     "title": "Title"
   },
   "options": {
+    "container": {
+      "full": "Full width",
+      "box": "Boxed"
+    },
     "alignment": {
       "left": "Left",
       "center": "Center",
@@ -128,7 +148,9 @@
     },
     "direction": {
       "horizontal": "Horizontal",
-      "vertical": "Vertical"
+      "vertical": "Vertical",
+      "left": "Left",
+      "right": "Right"
     },
     "icons": {
       "truck": "Truck",
@@ -200,6 +222,9 @@
     },
     "product_recommendations": {
       "name": "Product recommendations"
+    },
+    "scrolling_promotion": {
+      "name": "Scrolling promotion"
     }
   },
   "blocks": {
@@ -208,7 +233,9 @@
     "feature": "Feature",
     "testimonial": "Testimonial",
     "menu": "Menu",
+    "announcement": "Announcement",
     "brand": "Logo and text",
+    "image": "Image",
     "text": "Text",
     "newsletter": "Newsletter"
   },

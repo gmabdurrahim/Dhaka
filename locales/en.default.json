@@ -109,6 +109,9 @@
   "sections": {
     "featured_collection": {
       "example_product": "Example product"
+    },
+    "scrolling_promotion": {
+      "empty": "Add an image or text block to start the scrolling promotion."
     }
   },
   "gift_card": {

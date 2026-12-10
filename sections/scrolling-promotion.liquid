@@ -1,0 +1,403 @@
+{%- liquid
+  assign container_class = 'scrolling-promotion--full'
+  if section.settings.container == 'box'
+    assign container_class = 'scrolling-promotion--box'
+  endif
+-%}
+
+<section
+  class="scrolling-promotion {{ container_class }} {{ section.settings.custom_class }}"
+  style="
+    --sp-gap: {{ section.settings.item_gap }}px;
+    --sp-gap-mobile: {{ section.settings.item_gap_mobile }}px;
+    --sp-duration: {{ section.settings.speed }}s;
+    --sp-color: {{ section.settings.text_color }};
+    --sp-background: {{ section.settings.bg_color }};
+    --sp-padding-top: {{ section.settings.padding_top }}px;
+    --sp-padding-bottom: {{ section.settings.padding_bottom }}px;
+  "
+>
+  <div class="scrolling-promotion__viewport">
+    {%- if section.blocks.size > 0 -%}
+      <div class="scrolling-promotion__track scrolling-promotion__track--{{ section.settings.direction }}">
+        {%- for repeat in (1..2) -%}
+          <div class="scrolling-promotion__group"{% if repeat == 2 %} aria-hidden="true"{% endif %}>
+            {%- for block in section.blocks -%}
+              {%- if block.type == 'image' -%}
+                <div class="scrolling-promotion__item" style="--sp-image-height: {{ block.settings.image_height }}px;" {{ block.shopify_attributes }}>
+                  {%- if block.settings.image_link != blank -%}
+                    <a class="scrolling-promotion__link" href="{{ block.settings.image_link }}">
+                  {%- endif -%}
+                  {%- if block.settings.image != blank -%}
+                    {{
+                      block.settings.image
+                      | image_url: width: 600
+                      | image_tag:
+                        widths: '120,180,240,360,480,600',
+                        sizes: '(min-width: 750px) 240px, 160px',
+                        alt: block.settings.image.alt | default: shop.name,
+                        loading: 'lazy'
+                    }}
+                  {%- else -%}
+                    {{ 'image' | placeholder_svg_tag: 'scrolling-promotion__placeholder' }}
+                  {%- endif -%}
+                  {%- if block.settings.image_link != blank -%}
+                    </a>
+                  {%- endif -%}
+                </div>
+              {%- else -%}
+                <div class="scrolling-promotion__item scrolling-promotion__item--text" {{ block.shopify_attributes }}>
+                  {%- if block.settings.text_link != blank -%}
+                    <a class="scrolling-promotion__link" href="{{ block.settings.text_link }}">
+                  {%- endif -%}
+
+                  {%- if block.settings.custom_svg != blank -%}
+                    <span class="scrolling-promotion__icon scrolling-promotion__icon--{{ block.settings.icon_size }}">
+                      {{ block.settings.custom_svg }}
+                    </span>
+                  {%- endif -%}
+
+                  {%- if block.settings.text != blank -%}
+                    <span
+                      class="scrolling-promotion__text"
+                      style="--sp-text-size: {{ block.settings.text_size }}px;"
+                    >
+                      {{ block.settings.text | newline_to_br }}
+                    </span>
+                  {%- endif -%}
+
+                  {%- if block.settings.text_link != blank -%}
+                    </a>
+                  {%- endif -%}
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <p class="scrolling-promotion__empty">{{ 'sections.scrolling_promotion.empty' | t }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% stylesheet %}
+  .scrolling-promotion {
+    padding-block: var(--sp-padding-top) var(--sp-padding-bottom);
+    background-color: var(--sp-background);
+    color: var(--sp-color);
+  }
+
+  .scrolling-promotion--box .scrolling-promotion__viewport {
+    max-width: var(--page-width);
+    margin-inline: auto;
+    overflow: hidden;
+  }
+
+  .scrolling-promotion__viewport {
+    overflow: hidden;
+  }
+
+  .scrolling-promotion__track {
+    display: flex;
+    width: max-content;
+    animation: scrolling-promotion-left var(--sp-duration) linear infinite;
+  }
+
+  .scrolling-promotion__track--right {
+    animation-name: scrolling-promotion-right;
+  }
+
+  .scrolling-promotion__track:hover {
+    animation-play-state: paused;
+  }
+
+  .scrolling-promotion__group {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: var(--sp-gap-mobile);
+    padding-inline-end: var(--sp-gap-mobile);
+  }
+
+  .scrolling-promotion__item {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .scrolling-promotion__item img {
+    width: auto;
+    max-width: none;
+    height: var(--sp-image-height, 120px);
+    object-fit: contain;
+  }
+
+  .scrolling-promotion__placeholder {
+    width: 14rem;
+    height: var(--sp-image-height, 120px);
+    color: currentcolor;
+    opacity: 0.35;
+  }
+
+  .scrolling-promotion__link {
+    display: flex;
+    align-items: center;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .scrolling-promotion__item--text {
+    gap: 1.2rem;
+    font-size: var(--sp-text-size, 3rem);
+    font-weight: 600;
+    line-height: 1.2;
+  }
+
+  .scrolling-promotion__icon svg {
+    width: auto;
+  }
+
+  .scrolling-promotion__icon--small svg {
+    height: 1.8rem;
+  }
+
+  .scrolling-promotion__icon--medium svg {
+    height: 3rem;
+  }
+
+  .scrolling-promotion__icon--large svg {
+    height: 4.8rem;
+  }
+
+  .scrolling-promotion__empty {
+    margin: 0;
+    padding-inline: 2rem;
+    text-align: center;
+    font-size: 1.4rem;
+    opacity: 0.7;
+  }
+
+  @media (min-width: 750px) {
+    .scrolling-promotion__group {
+      gap: var(--sp-gap);
+      padding-inline-end: var(--sp-gap);
+    }
+  }
+
+  @keyframes scrolling-promotion-left {
+    from {
+      transform: translateX(0);
+    }
+    to {
+      transform: translateX(-50%);
+    }
+  }
+
+  @keyframes scrolling-promotion-right {
+    from {
+      transform: translateX(-50%);
+    }
+    to {
+      transform: translateX(0);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .scrolling-promotion__track {
+      animation: none;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.scrolling_promotion.name",
+  "tag": "section",
+  "class": "section-scrolling-promotion",
+  "settings": [
+    {
+      "type": "select",
+      "id": "container",
+      "label": "t:labels.container_type",
+      "options": [
+        { "value": "full", "label": "t:options.container.full" },
+        { "value": "box", "label": "t:options.container.box" }
+      ],
+      "default": "full"
+    },
+    {
+      "type": "header",
+      "content": "t:general.settings"
+    },
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "t:labels.direction",
+      "options": [
+        { "value": "left", "label": "t:options.direction.left" },
+        { "value": "right", "label": "t:options.direction.right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "t:labels.speed",
+      "min": 2,
+      "max": 60,
+      "step": 1,
+      "unit": "s",
+      "default": 30
+    },
+    {
+      "type": "range",
+      "id": "item_gap",
+      "label": "t:labels.item_gap",
+      "min": 0,
+      "max": 200,
+      "step": 2,
+      "unit": "px",
+      "default": 50
+    },
+    {
+      "type": "range",
+      "id": "item_gap_mobile",
+      "label": "t:labels.item_gap_mobile",
+      "min": 0,
+      "max": 50,
+      "step": 2,
+      "unit": "px",
+      "default": 30
+    },
+    {
+      "type": "header",
+      "content": "t:general.colors"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "t:labels.text_color",
+      "default": "#222222"
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "t:labels.background",
+      "default": "#ffffff"
+    },
+    {
+      "type": "header",
+      "content": "t:labels.section_padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "t:labels.padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "t:labels.padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 2,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "header",
+      "content": "t:labels.custom_attributes"
+    },
+    {
+      "type": "text",
+      "id": "custom_class",
+      "label": "t:labels.custom_classes"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "image",
+      "name": "t:blocks.image",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "t:labels.image"
+        },
+        {
+          "type": "range",
+          "id": "image_height",
+          "label": "t:labels.image_height",
+          "min": 20,
+          "max": 200,
+          "step": 2,
+          "unit": "px",
+          "default": 120
+        },
+        {
+          "type": "url",
+          "id": "image_link",
+          "label": "t:labels.image_link"
+        }
+      ]
+    },
+    {
+      "type": "announcement",
+      "name": "t:blocks.announcement",
+      "settings": [
+        {
+          "type": "textarea",
+          "id": "custom_svg",
+          "label": "t:labels.custom_svg"
+        },
+        {
+          "type": "select",
+          "id": "icon_size",
+          "label": "t:labels.icon_size",
+          "options": [
+            { "value": "small", "label": "t:options.size.small" },
+            { "value": "medium", "label": "t:options.size.medium" },
+            { "value": "large", "label": "t:options.size.large" }
+          ],
+          "default": "medium"
+        },
+        {
+          "type": "textarea",
+          "id": "text",
+          "label": "t:labels.text",
+          "default": "Welcome to our store"
+        },
+        {
+          "type": "range",
+          "id": "text_size",
+          "label": "t:labels.text_size",
+          "min": 12,
+          "max": 150,
+          "step": 2,
+          "unit": "px",
+          "default": 30
+        },
+        {
+          "type": "url",
+          "id": "text_link",
+          "label": "t:labels.link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.scrolling_promotion.name",
+      "category": "t:general.promotional",
+      "blocks": [{ "type": "image" }, { "type": "image" }, { "type": "image" }, { "type": "image" }]
+    }
+  ]
+}
+{% endschema %}
