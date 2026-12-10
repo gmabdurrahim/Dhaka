@@ -9,11 +9,10 @@
       },
       "blocks": {
         "about": {
-          "type": "text",
+          "type": "brand",
           "settings": {
-            "heading": "Dhaka",
-            "text": "<p>A considered collection of everyday pieces, made with care in small batches.</p>",
-            "show_social": true
+            "logo_width": 160,
+            "text": "<p>A considered collection of everyday pieces, made with care in small batches.</p>"
           }
         },
         "menu": {

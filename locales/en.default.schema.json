@@ -82,6 +82,7 @@
     "link": "Link",
     "link_label": "Link label",
     "logo": "Logo",
+    "logo_info": "Shows the shop name when no logo is added.",
     "logo_width": "Logo width",
     "menu": "Menu",
     "muted_text": "Muted text",
@@ -207,6 +208,7 @@
     "feature": "Feature",
     "testimonial": "Testimonial",
     "menu": "Menu",
+    "brand": "Logo and text",
     "text": "Text",
     "newsletter": "Newsletter"
   },

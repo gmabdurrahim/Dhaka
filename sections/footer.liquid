@@ -18,6 +18,26 @@
                 {% endfor %}
               </ul>
 
+            {% when 'brand' %}
+              <a class="site-footer__logo" href="{{ routes.root_url }}" style="--logo-width: {{ block.settings.logo_width }}px;">
+                {% if block.settings.logo != blank %}
+                  {{
+                    block.settings.logo
+                    | image_url: width: 600
+                    | image_tag:
+                      widths: '120, 160, 200, 240, 320, 480, 600',
+                      sizes: '(min-width: 990px) 240px, 160px',
+                      alt: shop.name,
+                      loading: 'lazy'
+                  }}
+                {% else %}
+                  <span class="site-footer__logo-text">{{ shop.name }}</span>
+                {% endif %}
+              </a>
+              {% if block.settings.text != blank %}
+                <div class="site-footer__text rte">{{ block.settings.text }}</div>
+              {% endif %}
+
             {% when 'text' %}
               {% if block.settings.heading != blank %}
                 <h2 class="site-footer__heading">{{ block.settings.heading }}</h2>
@@ -116,6 +136,24 @@
     opacity: 0.85;
   }
 
+  .site-footer__logo {
+    display: inline-block;
+    margin-bottom: 1.6rem;
+  }
+
+  .site-footer__logo img {
+    display: block;
+    width: min(var(--logo-width, 160px), 100%);
+    height: auto;
+  }
+
+  .site-footer__logo-text {
+    font-family: var(--font-heading--family);
+    font-size: 2rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+
   .site-footer__text {
     max-width: 36rem;
     margin-bottom: 1.6rem;
@@ -203,6 +241,34 @@
           "id": "menu",
           "label": "t:labels.menu",
           "default": "footer"
+        }
+      ]
+    },
+    {
+      "type": "brand",
+      "name": "t:blocks.brand",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "logo",
+          "label": "t:labels.logo",
+          "info": "t:labels.logo_info"
+        },
+        {
+          "type": "range",
+          "id": "logo_width",
+          "label": "t:labels.logo_width",
+          "min": 60,
+          "max": 300,
+          "step": 10,
+          "unit": "px",
+          "default": 160
+        },
+        {
+          "type": "richtext",
+          "id": "text",
+          "label": "t:labels.text",
+          "default": "<p>A considered collection of everyday pieces, made with care in small batches.</p>"
         }
       ]
     },
