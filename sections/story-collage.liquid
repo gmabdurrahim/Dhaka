@@ -1,0 +1,402 @@
+<section class="section story-collage story-collage--{{ section.settings.scheme }}">
+  <div class="page-width">
+    <div class="story-collage__inner">
+      <div class="story-collage__media">
+        <div class="story-collage__frame story-collage__frame--main">
+          {% if section.settings.main_image != blank %}
+            {{
+              section.settings.main_image
+              | image_url: width: 1200
+              | image_tag:
+                loading: 'lazy',
+                widths: '400,600,800,1000,1200',
+                sizes: '(min-width: 990px) 28vw, 50vw',
+                alt: section.settings.main_image.alt
+            }}
+          {% else %}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'story-collage__placeholder' }}
+          {% endif %}
+        </div>
+
+        <div class="story-collage__frame story-collage__frame--top">
+          {% if section.settings.top_image != blank %}
+            {{
+              section.settings.top_image
+              | image_url: width: 900
+              | image_tag:
+                loading: 'lazy',
+                widths: '300,450,600,750,900',
+                sizes: '(min-width: 990px) 26vw, 50vw',
+                alt: section.settings.top_image.alt
+            }}
+          {% else %}
+            {{ 'product-1' | placeholder_svg_tag: 'story-collage__placeholder' }}
+          {% endif %}
+        </div>
+
+        <div class="story-collage__frame story-collage__frame--bottom">
+          {% if section.settings.bottom_image != blank %}
+            {{
+              section.settings.bottom_image
+              | image_url: width: 900
+              | image_tag:
+                loading: 'lazy',
+                widths: '300,450,600,750,900',
+                sizes: '(min-width: 990px) 26vw, 50vw',
+                alt: section.settings.bottom_image.alt
+            }}
+          {% else %}
+            {{ 'product-2' | placeholder_svg_tag: 'story-collage__placeholder' }}
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="story-collage__content">
+        {% if section.settings.eyebrow != blank %}
+          <p class="eyebrow">{{ section.settings.eyebrow }}</p>
+        {% endif %}
+
+        {% if section.settings.heading != blank %}
+          <h2 class="story-collage__title">{{ section.settings.heading }}</h2>
+        {% endif %}
+
+        {% if section.settings.text != blank %}
+          <div class="story-collage__text rte">{{ section.settings.text }}</div>
+        {% endif %}
+
+        {% if section.settings.show_stats and section.blocks.size > 0 %}
+          <ul class="story-collage__stats">
+            {% for block in section.blocks %}
+              {% if block.type == 'stat' %}
+                <li class="story-collage__stat" {{ block.shopify_attributes }}>
+                  <span class="story-collage__stat-value">{{ block.settings.value }}</span>
+                  <span class="story-collage__stat-label">{{ block.settings.label }}</span>
+                </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        {% if section.settings.show_features and section.blocks.size > 0 %}
+          <ul class="story-collage__chips">
+            {% for block in section.blocks %}
+              {% if block.type == 'feature' %}
+                <li class="story-collage__chip" {{ block.shopify_attributes }}>
+                  {% render 'icon', name: 'check', class: 'story-collage__chip-icon' %}
+                  <span>{{ block.settings.text }}</span>
+                </li>
+              {% endif %}
+            {% endfor %}
+          </ul>
+        {% endif %}
+
+        {% if section.settings.button_label != blank %}
+          <a class="button story-collage__button" href="{{ section.settings.button_link | default: routes.all_products_collection_url }}">
+            {{ section.settings.button_label }}
+            <span aria-hidden="true">&#8594;</span>
+          </a>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% stylesheet %}
+  .story-collage--soft {
+    background-color: rgba(var(--color-foreground-rgb), 0.04);
+  }
+
+  .story-collage--dark {
+    background-color: var(--color-foreground);
+    color: var(--color-background);
+  }
+
+  .story-collage__inner {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3.2rem;
+    align-items: center;
+  }
+
+  @media (min-width: 990px) {
+    .story-collage__inner {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 6rem;
+    }
+  }
+
+  .story-collage__media {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    grid-template-rows: 1fr 1fr;
+    gap: 1.2rem;
+    aspect-ratio: 1 / 1.05;
+  }
+
+  @media (min-width: 990px) {
+    .story-collage__media {
+      aspect-ratio: 1 / 1;
+    }
+  }
+
+  .story-collage__frame {
+    position: relative;
+    overflow: hidden;
+    background-color: rgba(var(--color-foreground-rgb), 0.06);
+  }
+
+  .story-collage__frame--main {
+    grid-row: span 2;
+  }
+
+  .story-collage__frame img,
+  .story-collage__placeholder {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  .story-collage__content {
+    max-width: 56rem;
+  }
+
+  .story-collage__title {
+    margin-bottom: 1.8rem;
+    font-size: clamp(3rem, 3.6vw, 4.4rem);
+    line-height: 1.05;
+  }
+
+  .story-collage__text {
+    font-size: 1.5rem;
+    color: var(--color-muted);
+  }
+
+  .story-collage--dark .story-collage__text {
+    color: inherit;
+    opacity: 0.8;
+  }
+
+  .story-collage__stats {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.4rem 4rem;
+    margin: 3.2rem 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .story-collage__stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+  }
+
+  .story-collage__stat-value {
+    font-family: var(--font-heading--family);
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  .story-collage__stat-label {
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--color-muted);
+  }
+
+  .story-collage--dark .story-collage__stat-label {
+    color: inherit;
+    opacity: 0.75;
+  }
+
+  .story-collage__chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin: 0 0 3.2rem;
+    padding: 2.8rem 0 0;
+    border-top: 1px solid var(--color-border);
+    list-style: none;
+  }
+
+  .story-collage--dark .story-collage__chips {
+    border-top-color: rgba(var(--color-background-rgb), 0.25);
+  }
+
+  .story-collage__chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.9rem 1.6rem;
+    border-radius: 999px;
+    background-color: rgba(var(--color-foreground-rgb), 0.06);
+    font-size: 1.3rem;
+    font-weight: 500;
+    line-height: 1.2;
+  }
+
+  .story-collage--dark .story-collage__chip {
+    background-color: rgba(var(--color-background-rgb), 0.12);
+  }
+
+  .story-collage__chip-icon {
+    width: 1.3rem;
+    height: 1.3rem;
+    flex: 0 0 auto;
+    color: var(--color-accent);
+  }
+
+  .story-collage--dark .story-collage__chip-icon {
+    color: inherit;
+  }
+
+  .story-collage__button {
+    gap: 1.2rem;
+    min-height: 5.4rem;
+    padding: 1.4rem 3.2rem;
+    border-radius: 0;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .story-collage--dark .story-collage__button {
+    background-color: var(--color-background);
+    border-color: var(--color-background);
+    color: var(--color-foreground);
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "t:sections.story_collage.name",
+  "tag": "section",
+  "class": "section-story-collage",
+  "settings": [
+    {
+      "type": "select",
+      "id": "scheme",
+      "label": "t:labels.background",
+      "options": [
+        { "value": "default", "label": "t:options.scheme.default" },
+        { "value": "soft", "label": "t:options.scheme.soft" },
+        { "value": "dark", "label": "t:options.scheme.dark" }
+      ],
+      "default": "default"
+    },
+    {
+      "type": "header",
+      "content": "t:general.content"
+    },
+    {
+      "type": "image_picker",
+      "id": "main_image",
+      "label": "t:labels.image"
+    },
+    {
+      "type": "image_picker",
+      "id": "top_image",
+      "label": "t:labels.image"
+    },
+    {
+      "type": "image_picker",
+      "id": "bottom_image",
+      "label": "t:labels.image"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "t:labels.eyebrow",
+      "default": "Why Dhaka"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "t:labels.heading",
+      "default": "Fabric you feel. Fit you keep."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "t:labels.text",
+      "default": "<p>Every Dhaka piece starts with premium combed cotton, brushed fleece or soft-stretch weave. Pre-shrunk and bio-washed so it holds its shape wash after wash.</p>"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_stats",
+      "label": "t:labels.show_stats",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_features",
+      "label": "t:labels.show_features",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "t:labels.button_label",
+      "default": "Shop the collection"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "t:labels.button_link"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "stat",
+      "name": "t:blocks.stat",
+      "settings": [
+        {
+          "type": "text",
+          "id": "value",
+          "label": "t:labels.value",
+          "default": "10,000+"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "t:labels.label",
+          "default": "Happy customers"
+        }
+      ]
+    },
+    {
+      "type": "feature",
+      "name": "t:blocks.feature",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "t:labels.text",
+          "default": "Cash on delivery"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "t:sections.story_collage.name",
+      "category": "t:general.promotional",
+      "settings": {
+        "scheme": "soft"
+      },
+      "blocks": [
+        { "type": "stat", "settings": { "value": "10,000+", "label": "Happy customers" } },
+        { "type": "stat", "settings": { "value": "4.8", "label": "Average rating" } },
+        { "type": "stat", "settings": { "value": "7-day", "label": "Easy exchange" } },
+        { "type": "feature", "settings": { "text": "Cash on delivery" } },
+        { "type": "feature", "settings": { "text": "24 to 48 hour Dhaka express" } },
+        { "type": "feature", "settings": { "text": "WhatsApp fit advice" } },
+        { "type": "feature", "settings": { "text": "Pre-shrunk and bio-washed" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

@@ -134,7 +134,11 @@
     "text_color": "Text color",
     "text_size": "Text size",
     "text_style": "Text style",
-    "title": "Title"
+    "title": "Title",
+    "label": "Label",
+    "value": "Value",
+    "show_stats": "Show stats",
+    "show_features": "Show feature chips"
   },
   "options": {
     "container": {
@@ -225,12 +229,16 @@
     },
     "scrolling_promotion": {
       "name": "Scrolling promotion"
+    },
+    "story_collage": {
+      "name": "Story collage"
     }
   },
   "blocks": {
     "slide": "Slide",
     "collection_card": "Collection card",
     "feature": "Feature",
+    "stat": "Stat",
     "testimonial": "Testimonial",
     "menu": "Menu",
     "announcement": "Announcement",

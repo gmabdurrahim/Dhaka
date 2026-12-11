@@ -72,6 +72,28 @@
         "button_label": "Read our story"
       }
     },
+    "story_collage": {
+      "type": "story-collage",
+      "settings": {
+        "scheme": "soft",
+        "eyebrow": "Why Dhaka",
+        "heading": "Fabric you feel. Fit you keep.",
+        "text": "<p>Every Dhaka piece starts with premium combed cotton, brushed fleece or soft-stretch weave. Pre-shrunk and bio-washed so it holds its shape wash after wash.</p>",
+        "show_stats": true,
+        "show_features": true,
+        "button_label": "Shop the collection"
+      },
+      "blocks": {
+        "stat_1": { "type": "stat", "settings": { "value": "10,000+", "label": "Happy customers" } },
+        "stat_2": { "type": "stat", "settings": { "value": "4.8", "label": "Average rating" } },
+        "stat_3": { "type": "stat", "settings": { "value": "7-day", "label": "Easy exchange" } },
+        "feature_1": { "type": "feature", "settings": { "text": "Cash on delivery" } },
+        "feature_2": { "type": "feature", "settings": { "text": "24 to 48 hour Dhaka express" } },
+        "feature_3": { "type": "feature", "settings": { "text": "WhatsApp fit advice" } },
+        "feature_4": { "type": "feature", "settings": { "text": "Pre-shrunk and bio-washed" } }
+      },
+      "block_order": ["stat_1", "stat_2", "stat_3", "feature_1", "feature_2", "feature_3", "feature_4"]
+    },
     "features": {
       "type": "features",
       "settings": {
@@ -150,6 +172,7 @@
     "featured_collection",
     "collection_list",
     "story",
+    "story_collage",
     "features",
     "testimonials",
     "newsletter"
