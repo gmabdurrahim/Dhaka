@@ -133,6 +133,7 @@
     "show_vendor": "Show vendor",
     "show_view_all": "Show view all link",
     "speed": "Speed",
+    "style": "Style",
     "text": "Text",
     "text_color": "Text color",
     "text_size": "Text size",
@@ -172,6 +173,15 @@
     "layout": {
       "image_left": "Image left",
       "image_right": "Image right"
+    },
+    "newsletter_layout": {
+      "split": "Split",
+      "centered": "Centered",
+      "stacked": "Stacked"
+    },
+    "style": {
+      "plain": "Plain",
+      "boxed": "Boxed"
     },
     "page_width": {
       "narrow": "Narrow",
