@@ -1,6 +1,7 @@
 {
   "general": {
     "404": "Not found",
+    "background": "Background",
     "promotional": "Promotional",
     "article": "Article",
     "block": "Block",
@@ -48,6 +49,7 @@
     "announcement_text": "Announcement text",
     "author": "Author",
     "background": "Background",
+    "background_image": "Background image",
     "body_font": "Body font",
     "body_font_size": "Body font size",
     "border": "Border",
@@ -95,6 +97,7 @@
     "logo": "Logo",
     "logo_info": "Shows the shop name when no logo is added.",
     "logo_width": "Logo width",
+    "max_content_width": "Maximum content width",
     "menu": "Menu",
     "muted_text": "Muted text",
     "overlay": "Image overlay",
